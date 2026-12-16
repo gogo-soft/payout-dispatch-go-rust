@@ -1,5 +1,7 @@
 # payout-dispatch-go-rust
 
+> 📖 Companion essay: [Language Is Not a Boundary](docs/00-essay.md)（中文：[语言不是边界](docs/zh/00-文章.md)） · 🎬 [Video version → Releases](https://github.com/gogo-soft/payout-dispatch-go-rust/releases/tag/essay-video)
+
 **Language is a tool, correctness is the goal.** The same payout-dispatch engine — the kind where
 money is in flight — implemented twice: once in **Go**, once in **Rust**. Aligned semantics,
 aligned tests (15 mirrored scenarios), idiomatic code on each side, running on a **real MySQL 8 +

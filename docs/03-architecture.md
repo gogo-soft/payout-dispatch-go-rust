@@ -17,6 +17,7 @@ payout-dispatch-go-rust/
 │   ├── schema.sql             # The single source of truth for tables: orders / accounts / attempts / outbox / ledger_entries
 │   └── seed.sql               # Scenario seed data (both languages run against the same copy)
 ├── docs/
+│   ├── 00-essay.md            # Companion essay: "Language Is Not a Boundary" (video version on Releases)
 │   ├── 01-rationale.md        # The selection story and language comparison
 │   ├── 02-design.md           # Rules R1–R14, module design, test matrix, milestones
 │   ├── 03-architecture.md     # This document

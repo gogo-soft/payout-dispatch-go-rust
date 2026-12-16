@@ -1,0 +1,5 @@
+go/bin/dispatcher
+rust/target/
+*.log
+.DS_Store
+.env

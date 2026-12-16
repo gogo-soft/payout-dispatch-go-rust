@@ -1,0 +1,34 @@
+version: "3.8"
+
+# ONE set of services shared by both language implementations: same schema,
+# same database, same Redis. An order dispatched by Go can be recovered by
+# Rust — behavior differences must come from the code, never from the data.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: payout-mysql
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: "***"
+      MYSQL_DATABASE: payout
+    ports:
+      - "13306:3306"
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: payout-redis
+    ports:
+      - "16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

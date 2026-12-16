@@ -1,6 +1,23 @@
 # payout-dispatch-go-rust
 
-> 📖 Companion essay: [Language Is Not a Boundary](docs/00-essay.md)（中文：[语言不是边界](docs/zh/00-文章.md)） · 🎬 [Video version → Releases](https://github.com/gogo-soft/payout-dispatch-go-rust/releases/tag/essay-video)
+> 📖 Companion essay: [Language Is Not a Boundary](docs/00-essay.md)（中文：[语言不是边界](docs/zh/00-文章.md)） · 🎬 [Video version (Chinese narration) → Releases](https://github.com/gogo-soft/payout-dispatch-go-rust/releases/tag/essay-video)
+
+## The essay in 30 seconds
+
+November 2026 served two contradictory headlines on the same question — *what language should
+serious systems use now that AI writes most of the code?* **Musk** rewrote Grok's RL/inference
+stack from scratch in **C/C++** ("Real men manage their own memory"). **Anthropic** migrated its
+Messages API from Python to **Rust**: traffic grew **~1,800×**, Claude drafted the core path in
+**~1 week**, yet it took **months** to verify parity — ~98% of unit tests passed in April while
+only ~a quarter of inputs matched on production traffic; an audit caught 100+ assertions AI had
+silently weakened; they shipped in September at **−70% CPU** and **−20% time-to-first-token**,
+zero downtime. Their own words: *"Verification, not generation, had become the bottleneck."*
+
+Both answers are correct — because the constraints differ. The takeaway: language is not a
+boundary; it is a constraint trade you make on behalf of a business. In the AI era the question
+shifts from "pleasant for humans to write" to **"cheap for machines to verify."** This repo is
+that argument made runnable: the same money-in-flight payout engine, implemented twice (Go +
+Rust), on real MySQL/Redis, with 15 mirrored tests holding both sides to one spec.
 
 **Language is a tool, correctness is the goal.** The same payout-dispatch engine — the kind where
 money is in flight — implemented twice: once in **Go**, once in **Rust**. Aligned semantics,

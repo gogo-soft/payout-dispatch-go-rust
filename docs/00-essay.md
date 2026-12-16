@@ -115,5 +115,5 @@ This repo is my answer, and it is runnable.
    [`docs/02-design.md`](02-design.md) (rules R1–R14),
    [`docs/03-architecture.md`](03-architecture.md) (layering).
 
-> 🎬 The spoken version of this essay (two short videos) is attached to the
+> 🎬 The spoken version of this essay (two short videos, **in Chinese**) is attached to the
 > [Releases page](https://github.com/gogo-soft/payout-dispatch-go-rust/releases).
